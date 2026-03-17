@@ -42,10 +42,11 @@
                             <tbody>
                                 <% activeTasks.forEach(task=> { %>
                                     <tr>
-                                        <td class="d-flex gap-2">
-                                            <input type="checkbox"
-                                                onclick="window.location.href='/complete-task/<%= task.id %>'" />
-                                            <label>complete</label>
+                                        <td class="text-center">
+                                            <div class="d-inline-flex gap-2 align-items-center">
+                                                <input type="checkbox" onclick="window.location.href='/complete-task/<%= task.id %>'" />
+                                                <label>complete</label>
+                                            </div>
                                         </td>
                                         <td class="text-center">
                                             <%= task.title %>
@@ -53,13 +54,15 @@
                                         <td class="text-center">
                                             <%= task.des %>
                                         </td>
-                                        <td class="d-flex gap-3 justify-content-center">
-                                            <a href="/delete-task/<%= task.id %>"
-                                                class="text-danger text-decoration-none"><i
-                                                    class="ri-delete-bin-7-line fs-4"></i></a>
-                                            <a href="/edit-task/<%= task.id %>"
-                                                class="text-decoration-none text-warning"><i
-                                                    class="ri-pencil-line fs-4"></i></a>
+                                        <td class="text-center">
+                                            <div class="d-inline-flex gap-3">
+                                                <a href="/delete-task/<%= task.id %>" class="text-danger text-decoration-none">
+                                                    <i class="ri-delete-bin-7-line fs-4"></i>
+                                                </a>
+                                                <a href="/edit-task/<%= task.id %>" class="text-warning text-decoration-none">
+                                                    <i class="ri-pencil-line fs-4"></i>
+                                                </a>
+                                            </div>
                                         </td>
                                     </tr>
                                     <% }); %>
